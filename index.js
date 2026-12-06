@@ -146,7 +146,7 @@ export default {
       }
 
       // ---------- GENERIC ACTION API (frontend itilize sa a) ----------
-      if(path==='/api/action' && req.method==='POST'){
+      if((path==='/api/action' || path==='/api/actions') && req.method==='POST'){
         const b = await req.json().catch(()=>({}));
         const action = b.action || b.type || '';
         const me = await getUserFromToken(env, req);
